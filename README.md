@@ -1,8 +1,15 @@
 # static-files-poem
 
-Poem endpoint for embedding `static-files` resources.
+Poem endpoint integration for embedding and serving [`static-files`](https://crates.io/crates/static-files) resources.
 
-## Usage
+## Features
+
+- Compile-time embedded assets via `static-files` and `build.rs`.
+- Implements `poem::Endpoint` for direct use in `poem::Route`.
+- ETag/conditional request handling, `GET`/`HEAD`, index resolution, and SPA fallback.
+- Explicit `static-files` 0.2/0.3 compatibility features.
+
+## Installation
 
 ```toml
 [dependencies]
@@ -14,18 +21,76 @@ static-files-poem = "3.1"
 static-files = "0.3.1"
 ```
 
+Legacy compatibility build:
+
+```toml
+static-files-poem = { version = "3.1", default-features = false, features = ["static-files-02"] }
+```
+
+## Quick start
+
+Add `build.rs`:
+
+```rust, no_run
+use static_files::resource_dir;
+
+fn main() -> std::io::Result<()> {
+    resource_dir("./static").build()
+}
+```
+
+Serve resources from `src/main.rs`:
+
 ```rust, ignore
-use poem::Route;
+use poem::{listener::TcpListener, Route, Server};
 use static_files_poem::ResourceFiles;
 
 include!(concat!(env!("OUT_DIR"), "/generated.rs"));
 
-let app = Route::new().at("/*", ResourceFiles::new("/", generate()));
+#[tokio::main]
+async fn main() -> Result<(), std::io::Error> {
+    let app = Route::new().at(
+        "/*",
+        ResourceFiles::new("/", generate()).resolve_not_found_to_root(),
+    );
+    Server::new(TcpListener::bind("127.0.0.1:8080"))
+        .run(app)
+        .await
+}
 ```
+
+## Runnable example
+
+The complete demo is in [`examples/demo`](https://github.com/kilork/static-files-poem/tree/main/examples/demo):
+
+```bash
+cd examples/demo
+cargo run
+```
+
+It listens on `http://127.0.0.1:8080` (override with `BIND`):
+
+```bash
+curl -i http://127.0.0.1:8080/
+curl -i http://127.0.0.1:8080/app.js
+curl -i http://127.0.0.1:8080/missing-page   # SPA fallback
+curl -i -X POST http://127.0.0.1:8080/       # 405 Method Not Allowed
+```
+
+## Configuration and behavior
+
+- `ResourceFiles::new(path, generate())` mounts resources at `path`.
+- `.do_not_resolve_defaults()` disables directory-to-`index.html` resolution.
+- `.resolve_not_found_to("app.html")` or `.resolve_not_found_to_root()` adds SPA fallback.
+- Responses include `ETag` and `Content-Type`; conditional requests return `304`/`412`.
+- Unsupported methods return `405` with `Allow: GET, HEAD`; invalid paths return `400`.
 
 ## Version compatibility
 
 - Crate version tracks the `poem` line (`3.1.x` for `poem` `3.1.x`).
-- `static-files` API lines are separate Cargo features: default `static-files-03`, optional legacy `static-files-02`.
-- Adding a new `static-files` compatibility line is an additive feature; changing the default or removing a line is a breaking version change.
-- Supports `do_not_resolve_defaults()`, `resolve_not_found_to(...)`, and `resolve_not_found_to_root()` with ETag/conditional request handling.
+- Default feature: `static-files-03`; optional legacy feature: `static-files-02`.
+- Adding a new incompatible `static-files` line is additive; changing the default or removing a supported line is a breaking version change.
+
+## License
+
+Dual-licensed under `MIT` or the [Unlicense](http://unlicense.org/).
