@@ -1,4 +1,4 @@
-//! [`poem`] endpoint for [`static-files`](https://docs.rs/static-files/0.3.3/static_files/) embedded resources.
+//! [`poem`] endpoint for [`static-files`](https://docs.rs/static-files/0.3.4/static_files/) embedded resources.
 //!
 //! # Compatibility
 //!

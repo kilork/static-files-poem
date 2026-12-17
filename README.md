@@ -1,6 +1,6 @@
 # static-files-poem
 
-[Poem](https://docs.rs/poem/3.1/poem/) endpoint integration for embedding and serving [`static-files`](https://docs.rs/static-files/0.3.3/static_files/) resources.
+[Poem](https://crates.io/crates/poem) endpoint integration for embedding and serving [`static-files`](https://crates.io/crates/static-files) resources.
 
 ## Features
 
@@ -14,11 +14,11 @@
 ```toml
 [dependencies]
 poem = "3.1"
-static-files = "0.3.3"
+static-files = "0.3.4"
 static-files-poem = "3.1"
 
 [build-dependencies]
-static-files = "0.3.3"
+static-files = "0.3.4"
 ```
 
 Legacy compatibility build:
@@ -87,7 +87,7 @@ curl -i -X POST http://127.0.0.1:8080/       # 405 Method Not Allowed
 
 ## Version compatibility
 
-- Crate version tracks the [`poem`](https://docs.rs/poem/3.1/poem/) line (`3.1.x` for [`poem`](https://docs.rs/poem/3.1/poem/) `3.1.x`).
+- Crate version tracks the [`poem`](https://crates.io/crates/poem) line (`3.1.x` for [`poem`](https://crates.io/crates/poem) `3.1.x`).
 - Default feature: `static-files-03`; optional legacy feature: `static-files-02`.
 - Adding a new incompatible `static-files` line is additive; changing the default or removing a supported line is a breaking version change.
 
