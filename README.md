@@ -14,11 +14,11 @@ Poem endpoint integration for embedding and serving [`static-files`](https://cra
 ```toml
 [dependencies]
 poem = "3.1"
-static-files = "0.3.1"
+static-files = "0.3.2"
 static-files-poem = "3.1"
 
 [build-dependencies]
-static-files = "0.3.1"
+static-files = "0.3.2"
 ```
 
 Legacy compatibility build:
