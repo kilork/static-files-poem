@@ -1,6 +1,6 @@
 [package]
 name = "static-files-poem"
-version = "3.1.4"
+version = "3.1.5"
 authors = ["Alexander Korolev <alexander.korolev.germany@gmail.com>"]
 edition = "2021"
 rust-version = "1.85"
