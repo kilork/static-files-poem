@@ -1,10 +1,10 @@
-//! Poem endpoint for `static-files` embedded resources.
+//! [`poem`] endpoint for [`static-files`](https://docs.rs/static-files/0.3.3/static_files/) embedded resources.
 //!
 //! # Compatibility
 //!
 //! Incompatible `static-files` releases are supported through additive Cargo
 //! features (`static-files-02`, `static-files-03`, ...). The crate version
-//! tracks the supported `poem` major/minor line.
+//! tracks the supported [`poem`] major/minor line.
 
 mod compat;
 
@@ -21,7 +21,7 @@ pub use compat::{
     INDEX_HTML, METHOD_NOT_ALLOWED_BODY, NOT_FOUND_BODY,
 };
 
-/// Poem endpoint serving embedded static resources.
+/// [`poem`] endpoint serving embedded static resources.
 pub struct ResourceFiles<C = DefaultResourceFiles> {
     path: String,
     files: Arc<C>,

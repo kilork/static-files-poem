@@ -1,11 +1,11 @@
 # static-files-poem
 
-Poem endpoint integration for embedding and serving [`static-files`](https://crates.io/crates/static-files) resources.
+[Poem](https://docs.rs/poem/3.1/poem/) endpoint integration for embedding and serving [`static-files`](https://docs.rs/static-files/0.3.3/static_files/) resources.
 
 ## Features
 
 - Compile-time embedded assets via `static-files` and `build.rs`.
-- Implements `poem::Endpoint` for direct use in `poem::Route`.
+- Implements [`poem::Endpoint`](https://docs.rs/poem/3.1/poem/trait.Endpoint.html) for direct use in [`poem::Route`](https://docs.rs/poem/3.1/poem/struct.Route.html).
 - ETag/conditional request handling, `GET`/`HEAD`, index resolution, and SPA fallback.
 - Explicit `static-files` 0.2/0.3 compatibility features.
 
@@ -14,11 +14,11 @@ Poem endpoint integration for embedding and serving [`static-files`](https://cra
 ```toml
 [dependencies]
 poem = "3.1"
-static-files = "0.3.2"
+static-files = "0.3.3"
 static-files-poem = "3.1"
 
 [build-dependencies]
-static-files = "0.3.2"
+static-files = "0.3.3"
 ```
 
 Legacy compatibility build:
@@ -87,7 +87,7 @@ curl -i -X POST http://127.0.0.1:8080/       # 405 Method Not Allowed
 
 ## Version compatibility
 
-- Crate version tracks the `poem` line (`3.1.x` for `poem` `3.1.x`).
+- Crate version tracks the [`poem`](https://docs.rs/poem/3.1/poem/) line (`3.1.x` for [`poem`](https://docs.rs/poem/3.1/poem/) `3.1.x`).
 - Default feature: `static-files-03`; optional legacy feature: `static-files-02`.
 - Adding a new incompatible `static-files` line is additive; changing the default or removing a supported line is a breaking version change.
 
