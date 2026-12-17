@@ -61,7 +61,7 @@ async fn main() -> Result<(), std::io::Error> {
 
 ## Runnable example
 
-The complete demo is in [`examples/demo`](https://github.com/kilork/static-files-poem/tree/main/examples/demo):
+The complete demo is in [`examples/demo`](https://github.com/static-files-rs/static-files-poem/tree/main/examples/demo):
 
 ```bash
 cd examples/demo

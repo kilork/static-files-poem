@@ -6,7 +6,7 @@ edition = "2021"
 rust-version = "1.85"
 description = "Poem endpoint for static-files embedded resources."
 license = "Unlicense OR MIT"
-repository = "https://github.com/kilork/static-files-poem"
+repository = "https://github.com/static-files-rs/static-files-poem"
 keywords = ["poem", "http", "web", "static"]
 categories = ["web-programming::http-server"]
 
