@@ -14,11 +14,11 @@
 ```toml
 [dependencies]
 poem = "3.1"
-static-files = "0.3.4"
+static-files = "0.3.5"
 static-files-poem = "3.1"
 
 [build-dependencies]
-static-files = "0.3.4"
+static-files = "0.3.5"
 ```
 
 Legacy compatibility build:
